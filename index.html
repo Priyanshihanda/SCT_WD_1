@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindGuard - AI Digital Wellness</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation Menu */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(15, 23, 42, 0.98);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00f5ff;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-item {
+            margin-left: 2rem;
+        }
+
+        .nav-link {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.2), transparent);
+            transition: all 0.5s;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link:hover {
+            color: #00f5ff;
+            background: rgba(0, 245, 255, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 245, 255, 0.3);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: #e2e8f0;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 245, 255, 0.1) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: #e2e8f0;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, #00f5ff, #0ea5e9);
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out 0.4s both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: all 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 245, 255, 0.4);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 0;
+            background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #1e293b;
+            margin-bottom: 3rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #00f5ff, #0ea5e9, #8b5cf6);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: translateX(0);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: #00f5ff;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: #1e293b;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* AI Demo Section */
+        .ai-demo {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-demo .section-title {
+            color: white;
+        }
+
+        .demo-subtitle {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .demo-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .demo-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .demo-btn {
+            padding: 1rem 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: #cbd5e1;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+        }
+
+        .demo-btn:hover {
+            background: rgba(0, 245, 255, 0.2);
+            border-color: #00f5ff;
+            color: #00f5ff;
+            transform: translateY(-2px);
+        }
+
+        .demo-btn.active {
+            background: linear-gradient(45deg, #00f5ff, #0ea5e9);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 5px 20px rgba(0, 245, 255, 0.3);
+        }
+
+        .demo-content {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            min-height: 400px;
+        }
+
+        .demo-panel {
+            display: none;
+            animation: fadeInScale 0.5s ease-out;
+        }
+
+        .demo-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .demo-visual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        /* Phone Mockup */
+        .phone-mockup {
+            background: linear-gradient(145deg, #2d3748, #4a5568);
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .phone-mockup::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: #64748b;
+            border-radius: 2px;
+        }
+
+        .phone-screen {
+            background: #1e293b;
+            border-radius: 15px;
+            padding: 1.5rem;
+            min-height: 300px;
+        }
+
+        .usage-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .usage-header h4 {
+            color: #00f5ff;
+            margin: 0;
+        }
+
+        .total-time {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00f5ff;
+        }
+
+        .app-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .app-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .app-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .app-icon.social { background: linear-gradient(45deg, #e91e63, #9c27b0); }
+        .app-icon.work { background: linear-gradient(45deg, #2196f3, #00bcd4); }
+        .app-icon.entertainment { background: linear-gradient(45deg, #ff9800, #f44336); }
+
+        .app-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .app-name {
+            color: white;
+            font-weight: 500;
+        }
+
+        .app-time {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .usage-bar {
+            width: 60px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .usage-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00f5ff, #0ea5e9);
+            border-radius: 2px;
+            transition: width 1.5s ease-out;
+        }
+
+        /* AI Insights */
+        .ai-insights {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .insight-card, .recommendation {
+            background: rgba(0, 245, 255, 0.1);
+            border: 1px solid rgba(0, 245, 255, 0.3);
+            border-radius: 15px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            animation: pulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { box-shadow: 0 0 5px rgba(0, 245, 255, 0.3); }
+            to { box-shadow: 0 0 20px rgba(0, 245, 255, 0.5); }
+        }
+
+        .insight-icon, .rec-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #00f5ff, #0ea5e9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .insight-content h5, .rec-content h5 {
+            color: #00f5ff;
+            margin: 0 0 0.5rem 0;
+            font-size: 1rem;
+        }
+
+        .insight-content p, .rec-content p {
+            color: #cbd5e1;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        /* Focus Dashboard */
+        .focus-dashboard {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .timer-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(#00f5ff 0deg 270deg, rgba(255, 255, 255, 0.1) 270deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: rotateTimer 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes rotateTimer {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(5deg); }
+        }
+
+        .timer-progress {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border-radius: 50%;
+            background: #1e293b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .timer-content {
+            text-align: center;
+        }
+
+        .timer-time {
+            display: block;
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00f5ff;
+        }
+
+        .timer-label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .focus-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            width: 100%;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #00f5ff;
+        }
+
+        .stat-label {
+            color: #94a3b8;
+            font-size: 0.8rem;
+        }
+
+        /* AI Intervention */
+        .ai-intervention {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .intervention-popup {
+            background: rgba(15, 23, 42, 0.95);
+            border: 2px solid #00f5ff;
+            border-radius: 15px;
+            padding: 1.5rem;
+            max-width: 300px;
+            animation: popupSlide 1s ease-out;
+            box-shadow: 0 10px 30px rgba(0, 245, 255, 0.3);
+        }
+
+        @keyframes popupSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .popup-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            color: #00f5ff;
+            font-weight: 500;
+        }
+
+        .popup-icon {
+            font-size: 1.2rem;
+        }
+
+        .popup-content p {
+            color: #cbd5e1;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .popup-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(45deg, #00f5ff, #0ea5e9);
+            color: white;
+        }
+
+        .action-btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-1px);
+        }
+
+        /* Wellness Chart */
+        .wellness-chart {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .wellness-metrics {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            background: rgba(0, 245, 255, 0.1);
+            transform: translateX(5px);
+        }
+
+        .metric-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #00f5ff, #0ea5e9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .metric-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .metric-value {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #00f5ff;
+        }
+
+        .metric-label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 5rem 0;
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+        }
+
+        .testimonials .section-title {
+            color: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .testimonial-text {
+            color: #cbd5e1;
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #00f5ff, #0ea5e9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .author-info h4 {
+            color: #00f5ff;
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info span {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: #fbbf24;
+            margin-bottom: 1rem;
+        }
+
+        /* Team Section */
+        .team {
+            padding: 5rem 0;
+            background: #f8fafc;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .team-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .team-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #00f5ff, #0ea5e9);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        .team-card h3 {
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-role {
+            color: #00f5ff;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .team-social {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .team-social a {
+            color: #64748b;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            padding: 0.5rem;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+        }
+
+        .team-social a:hover {
+            color: #00f5ff;
+            background: rgba(0, 245, 255, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 245, 255, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .footer p {
+            margin-bottom: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: #00f5ff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #0ea5e9;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .demo-visual {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .phone-mockup {
+                max-width: 280px;
+                margin: 0 auto;
+            }
+            
+            .demo-controls {
+                gap: 0.5rem;
+            }
+            
+            .demo-btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            
+            .focus-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .wellness-metrics {
+                margin-top: 1rem;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .team-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">MindGuard</a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#hero" class="nav-link">Home</a></li>
+                <li class="nav-item"><a href="#features" class="nav-link">Features</a></li>
+                <li class="nav-item"><a href="#demo" class="nav-link">Demo</a></li>
+                <li class="nav-item"><a href="#testimonials" class="nav-link">Reviews</a></li>
+                <li class="nav-item"><a href="#team" class="nav-link">Team</a></li>
+            </ul>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <h1>AI-Powered Digital Wellness</h1>
+            <p class="subtitle">Transform your digital habits with intelligent insights and personalized recommendations for a healthier, more balanced life.</p>
+            <a href="#demo" class="cta-button">Experience AI Demo</a>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Intelligent Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h3>Smart Usage Analysis</h3>
+                    <p>AI-powered tracking analyzes your digital patterns to identify habits that impact your mental wellbeing and productivity.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Personalized Interventions</h3>
+                    <p>Receive timely, context-aware notifications that help you break negative patterns and build healthier digital habits.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Wellness Insights</h3>
+                    <p>Get detailed reports on how your digital behavior affects your sleep, stress levels, and overall mental health.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Focus Enhancement</h3>
+                    <p>AI-driven focus sessions with adaptive break reminders and distraction blocking to optimize your productivity.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌱</div>
+                    <h3>Habit Building</h3>
+                    <p>Gradual, science-backed approaches to building sustainable digital wellness habits that stick for the long term.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Privacy First</h3>
+                    <p>All data processing happens on-device with end-to-end encryption, ensuring your digital wellness journey stays private.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Demo Section -->
+    <section id="demo" class="ai-demo">
+        <div class="container">
+            <h2 class="section-title">Experience AI in Action</h2>
+            <p class="demo-subtitle">See how our AI analyzes patterns and provides intelligent recommendations</p>
+            
+            <div class="demo-container">
+                <div class="demo-controls">
+                    <button class="demo-btn active" data-demo="usage">Usage Tracking</button>
+                    <button class="demo-btn" data-demo="focus">Focus Mode</button>
+                    <button class="demo-btn" data-demo="intervention">Smart Alerts</button>
+                    <button class="demo-btn" data-demo="wellness">Wellness Metrics</button>
+                </div>
+
+                <div class="demo-content">
+                    <!-- Usage Tracking Demo -->
+                    <div id="usage-demo" class="demo-panel active">
+                        <div class="demo-visual">
+                            <div class="phone-mockup">
+                                <div class="phone-screen">
+                                    <div class="usage-header">
+                                        <h4>Today's Usage</h4>
+                                        <span class="total-time">5h 42m</span>
+                                    </div>
+                                    <div class="app-list">
+                                        <div class="app-item">
+                                            <div class="app-icon social">📱</div>
+                                            <div class="app-info">
+                                                <div class="app-name">Social Media</div>
+                                                <div class="app-time">2h 15m</div>
+                                            </div>
+                                            <div class="usage-bar">
+                                                <div class="usage-fill" style="width: 80%;"></div>
+                                            </div>
+                                        </div>
+                                        <div class="app-item">
+                                            <div class="app-icon work">💼</div>
+                                            <div class="app-info">
+                                                <div class="app-name">Productivity</div>
+                                                <div class="app-time">1h 45m</div>
+                                            </div>
+                                            <div class="usage-bar">
+                                                <div class="usage-fill" style="width: 60%;"></div>
+                                            </div>
+                                        </div>
+                                        <div class="app-item">
+                                            <div class="app-icon entertainment">🎬</div>
+                                            <div class="app-info">
+                                                <div class="app-name">Entertainment</div>
+                                                <div class="app-time">1h 42m</div>
+                                            </div>
+                                            <div class="usage-bar">
+                                                <div class="usage-fill" style="width: 55%;"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ai-insights">
+                                <div class="insight-card">
+                                    <div class="insight-icon">🤖</div>
+                                    <div class="insight-content">
+                                        <h5>AI Insight</h5>
+                                        <p>Your social media usage increased 40% this week, correlating with decreased sleep quality. Consider setting evening limits.</p>
+                                    </div>
+                                </div>
+                                <div class="recommendation">
+                                    <div class="rec-icon">💡</div>
+                                    <div class="rec-content">
+                                        <h5>Recommendation</h5>
+                                        <p>Try the "Wind Down" mode starting 1 hour before bedtime to improve your sleep scores by an estimated 23%.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Focus Mode Demo -->
+                    <div id="focus-demo" class="demo-panel">
+                        <div class="demo-visual">
+                            <div class="focus-dashboard">
+                                <div class="timer-circle">
+                                    <div class="timer-progress">
+                                        <div class="timer-content">
+                                            <span class="timer-time">25:00</span>
+                                            <span class="timer-label">Focus Session</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="focus-stats">
+                                    <div class="stat-item">
+                                        <span class="stat-value">12</span>
+                                        <span class="stat-label">Sessions Today</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-value">94%</span>
+                                        <span class="stat-label">Focus Score</span>
+                                    </div>
+                                    <div class="stat-item">
+                                        <span class="stat-value">3</span>
+                                        <span class="stat-label">Distractions</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ai-insights">
+                                <div class="insight-card">
+                                    <div class="insight-icon">🎯</div>
+                                    <div class="insight-content">
+                                        <h5>Focus Pattern</h5>
+                                        <p>Your peak focus hours are 9-11 AM and 2-4 PM. Schedule important tasks during these windows for 35% better performance.</p>
+                                    </div>
+                                </div>
+                                <div class="recommendation">
+                                    <div class="rec-icon">⚡</div>
+                                    <div class="rec-content">
+                                        <h5>Smart Suggestion</h5>
+                                        <p>Based on your current energy levels, try a 15-minute session instead of 25 minutes for optimal results.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Smart Intervention Demo -->
+                    <div id="intervention-demo" class="demo-panel">
+                        <div class="demo-visual">
+                            <div class="ai-intervention">
+                                <div class="intervention-popup">
+                                    <div class="popup-header">
+                                        <span class="popup-icon">🤖</span>
+                                        <span>MindGuard AI</span>
+                                    </div>
+                                    <div class="popup-content">
+                                        <p>You've been scrolling for 45 minutes. Your stress levels seem elevated today. How about a 5-minute breathing exercise?</p>
+                                        <div class="popup-actions">
+                                            <button class="action-btn primary">Start Exercise</button>
+                                            <button class="action-btn secondary">Remind Later</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ai-insights">
+                                <div class="insight-card">
+                                    <div class="insight-icon">🧘</div>
+                                    <div class="insight-content">
+                                        <h5>Mindful Moments</h5>
+                                        <p>AI detected increased heart rate and rapid scrolling patterns. Perfect time for a mindfulness intervention.</p>
+                                    </div>
+                                </div>
+                                <div class="recommendation">
+                                    <div class="rec-icon">🌟</div>
+                                    <div class="rec-content">
+                                        <h5>Personalized Timing</h5>
+                                        <p>Interventions are timed based on your stress patterns, app usage, and calendar events for maximum effectiveness.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wellness Metrics Demo -->
+                    <div id="wellness-demo" class="demo-panel">
+                        <div class="demo-visual">
+                            <div class="wellness-chart">
+                                <div class="wellness-metrics">
+                                    <div class="metric-card">
+                                        <div class="metric-icon">😊</div>
+                                        <div class="metric-info">
+                                            <span class="metric-value">8.2/10</span>
+                                            <span class="metric-label">Mood Score</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-card">
+                                        <div class="metric-icon">😴</div>
+                                        <div class="metric-info">
+                                            <span class="metric-value">7.5h</span>
+                                            <span class="metric-label">Sleep Quality</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-card">
+                                        <div class="metric-icon">⚡</div>
+                                        <div class="metric-info">
+                                            <span class="metric-value">85%</span>
+                                            <span class="metric-label">Energy Level</span>
+                                        </div>
+                                    </div>
+                                    <div class="metric-card">
+                                        <div class="metric-icon">📈</div>
+                                        <div class="metric-info">
+                                            <span class="metric-value">+12%</span>
+                                            <span class="metric-label">Weekly Improvement</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ai-insights">
+                                <div class="insight-card">
+                                    <div class="insight-icon">📊</div>
+                                    <div class="insight-content">
+                                        <h5>Wellness Trend</h5>
+                                        <p>Your overall wellness improved 12% this week! Reduced evening screen time correlated with better sleep quality.</p>
+                                    </div>
+                                </div>
+                                <div class="recommendation">
+                                    <div class="rec-icon">🎯</div>
+                                    <div class="rec-content">
+                                        <h5>Goal Achievement</h5>
+                                        <p>You're 78% toward your monthly wellness goal. Maintain current patterns to exceed your target by week 3.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2 class="section-title">What Our Users Say</h2>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"MindGuard's AI completely transformed how I interact with my phone. I'm more focused, sleep better, and feel more in control of my digital life."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">S</div>
+                        <div class="author-info">
+                            <h4>Sarah Chen</h4>
+                            <span>Product Manager</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"The personalized insights are incredible. It's like having a digital wellness coach that actually understands my patterns and helps me improve."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">M</div>
+                        <div class="author-info">
+                            <h4>Marcus Johnson</h4>
+                            <span>Software Developer</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testimonial-text">"As a parent, this app helps me model healthy tech habits for my kids while improving my own relationship with technology."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div class="author-info">
+                            <h4>Amanda Rodriguez</h4>
+                            <span>Teacher & Mom</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="team">
+        <div class="container">
+            <h2 class="section-title">Meet Our Team</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">D</div>
+                    <h3>Dr. Emily Watson</h3>
+                    <div class="team-role">AI Research Lead</div>
+                    <p>PhD in Cognitive Psychology, specializing in digital behavior patterns and mental health interventions.</p>
+                    <div class="team-social">
+                        <a href="https://linkedin.com/in/emily-watson" target="_blank" title="LinkedIn">💼</a>
+                        <a href="https://twitter.com/dr_emily_watson" target="_blank" title="Twitter">🐦</a>
+                        <a href="mailto:emily@mindguard.ai" title="Email">📧</a>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">J</div>
+                    <h3>James Kim</h3>
+                    <div class="team-role">Lead Developer</div>
+                    <p>Full-stack engineer with 8+ years in AI/ML applications and mobile app development.</p>
+                    <div class="team-social">
+                        <a href="https://linkedin.com/in/james-kim-dev" target="_blank" title="LinkedIn">💼</a>
+                        <a href="https://github.com/jamesdev" target="_blank" title="GitHub">💻</a>
+                        <a href="mailto:james@mindguard.ai" title="Email">📧</a>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">L</div>
+                    <h3>Lisa Park</h3>
+                    <div class="team-role">UX Designer</div>
+                    <p>Award-winning designer focused on creating intuitive, accessible interfaces for mental health apps.</p>
+                    <div class="team-social">
+                        <a href="https://linkedin.com/in/lisa-park-ux" target="_blank" title="LinkedIn">💼</a>
+                        <a href="https://dribbble.com/lisapark" target="_blank" title="Portfolio">🎨</a>
+                        <a href="mailto:lisa@mindguard.ai" title="Email">📧</a>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <div class="team-avatar">R</div>
+                    <h3>Dr. Robert Singh</h3>
+                    <div class="team-role">Clinical Advisor</div>
+                    <p>Licensed therapist and digital wellness expert, ensuring our interventions are clinically sound.</p>
+                    <div class="team-social">
+                        <a href="https://linkedin.com/in/dr-robert-singh" target="_blank" title="LinkedIn">💼</a>
+                        <a href="https://psychology-today.com/dr-singh" target="_blank" title="Profile">🏥</a>
+                        <a href="mailto:robert@mindguard.ai" title="Email">📧</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Support</a>
+                <a href="#">Contact</a>
+            </div>
+            <p>&copy; 2025 MindGuard AI. All rights reserved.</p>
+            <p>Empowering healthier digital lives through intelligent technology.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Demo controls functionality
+        const demoButtons = document.querySelectorAll('.demo-btn');
+        const demoPanels = document.querySelectorAll('.demo-panel');
+
+        demoButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const targetDemo = this.getAttribute('data-demo');
+                
+                // Remove active class from all buttons and panels
+                demoButtons.forEach(btn => btn.classList.remove('active'));
+                demoPanels.forEach(panel => panel.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding panel
+                this.classList.add('active');
+                document.getElementById(targetDemo + '-demo').classList.add('active');
+            });
+        });
+
+        // Interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate usage bars when the usage demo is shown
+            const usageFills = document.querySelectorAll('.usage-fill');
+            
+            function animateUsageBars() {
+                usageFills.forEach((fill, index) => {
+                    setTimeout(() => {
+                        fill.style.transform = 'scaleX(1)';
+                        fill.style.transformOrigin = 'left';
+                    }, index * 200);
+                });
+            }
+
+            // Trigger animation when usage demo is active
+            const usageBtn = document.querySelector('[data-demo="usage"]');
+            if (usageBtn) {
+                usageBtn.addEventListener('click', function() {
+                    setTimeout(animateUsageBars, 300);
+                });
+                // Initial animation
+                animateUsageBars();
+            }
+
+            // Interactive popup buttons
+            const actionButtons = document.querySelectorAll('.action-btn');
+            actionButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (this.classList.contains('primary')) {
+                        this.textContent = 'Starting...';
+                        setTimeout(() => {
+                            this.textContent = 'Start Exercise';
+                        }, 2000);
+                    } else {
+                        this.textContent = 'Reminded!';
+                        setTimeout(() => {
+                            this.textContent = 'Remind Later';
+                        }, 1500);
+                    }
+                });
+            });
+
+            // Metric cards hover effects
+            const metricCards = document.querySelectorAll('.metric-card');
+            metricCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.05) translateX(10px)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1) translateX(0px)';
+                });
+            });
+
+            // Feature cards stagger animation on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe feature cards
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = `opacity 0.6s ease ${index * 0.1}s, transform 0.6s ease ${index * 0.1}s`;
+                observer.observe(card);
+            });
+
+            // Testimonial cards animation
+            const testimonialCards = document.querySelectorAll('.testimonial-card');
+            testimonialCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = `opacity 0.6s ease ${index * 0.2}s, transform 0.6s ease ${index * 0.2}s`;
+                observer.observe(card);
+            });
+
+            // Team cards animation
+            const teamCards = document.querySelectorAll('.team-card');
+            teamCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                card.style.transition = `opacity 0.6s ease ${index * 0.15}s, transform 0.6s ease ${index * 0.15}s`;
+                observer.observe(card);
+            });
+        });
+    </script>
+</body>
+</html>
